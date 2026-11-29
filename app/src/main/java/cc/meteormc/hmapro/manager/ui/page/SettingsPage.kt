@@ -326,12 +326,12 @@ fun SettingsPage(outerPadding: PaddingValues) {
                         )
                     }
 
-                    SwitchPreference(
-                        title = stringResourceFromModule(R.string.enable_swipe_back_gesture_title),
-                        summary = stringResourceFromModule(R.string.enable_swipe_back_gesture_summary),
-                        checked = prefs.enableSwipeDismiss,
-                        onCheckedChange = { prefs.enableSwipeDismiss = it }
-                    )
+//                    SwitchPreference(
+//                        title = stringResourceFromModule(R.string.enable_swipe_back_gesture_title),
+//                        summary = stringResourceFromModule(R.string.enable_swipe_back_gesture_summary),
+//                        checked = prefs.enableSwipeDismiss,
+//                        onCheckedChange = { prefs.enableSwipeDismiss = it }
+//                    )
 
                     SwitchPreference(
                         title = stringResourceFromModule(R.string.modern_ui_title),

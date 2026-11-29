@@ -61,24 +61,25 @@ object UiHooker : BaseHooker<HookerContext>() {
                 true
             }
         ),
-        PreferenceItem(
-            key = "full_backup",
-            type = "SwitchPreference",
-            icon = R.drawable.ic_full_backup,
-            title = R.string.full_backup_title,
-            summary = R.string.full_backup_summary,
-            onConfigure = {
-                DexMethods.TwoStatePreference_setChecked.call(
-                    preference, preferences.fullBackup
-                )
-            },
-            onChange = {
-                preferences.fullBackup = it as Boolean
-                true
-            }
-        )
+//        PreferenceItem(
+//            key = "full_backup",
+//            type = "SwitchPreference",
+//            icon = R.drawable.ic_full_backup,
+//            title = R.string.full_backup_title,
+//            summary = R.string.full_backup_summary,
+//            onConfigure = {
+//                DexMethods.TwoStatePreference_setChecked.call(
+//                    preference, preferences.fullBackup
+//                )
+//            },
+//            onChange = {
+//                preferences.fullBackup = it as Boolean
+//                true
+//            }
+//        )
     )
 
+    // todo: 为原版页面添加预设和系统设置隐藏相关设置
     override fun HookerContext.hook() {
         XposedKit.registerAppAttachListener(Constants.HMA_PACKAGE) {
             val settingsId = it.findResource("settings", "xml") { _, id -> id }
