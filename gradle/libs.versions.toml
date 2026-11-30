@@ -8,7 +8,7 @@ dexkit = "2.3.0"
 hiddenStub = "4.4.0"
 kotlin = "2.4.21"
 libsu = "6.0.0"
-miuix = "0.9.5-beta04"
+miuix = "0.9.5-rc02"
 navigation3 = "1.2.2"
 xposedkit = "1.0.0"
 
