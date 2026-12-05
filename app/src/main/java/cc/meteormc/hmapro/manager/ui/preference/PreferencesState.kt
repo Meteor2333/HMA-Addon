@@ -15,20 +15,20 @@ import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
 @Stable
 class PreferencesState(val storage: SharedPreferences) {
     var language by stringPreferenceOf("language", "SYSTEM")
-    var colorMode by enumPreferenceOf("hmapro_color_mode", ColorSchemeMode.MonetSystem)
-    var colorSpec by enumPreferenceOf("hmapro_color_spec", ThemeColorSpec.Spec2021)
-    var paletteStyle by enumPreferenceOf("hmapro_palette_style", ThemePaletteStyle.TonalSpot)
-    var enableBlur by boolPreferenceOf("hmapro_enable_blur", isRuntimeShaderSupported())
-    var enableSwipeDismiss by boolPreferenceOf("hmapro_enable_swipe_dismiss", true)
-    var modernUi by boolPreferenceOf("hmapro_modern_ui", true)
+    var colorMode by enumPreferenceOf("hmaaddon_color_mode", ColorSchemeMode.MonetSystem)
+    var colorSpec by enumPreferenceOf("hmaaddon_color_spec", ThemeColorSpec.Spec2021)
+    var paletteStyle by enumPreferenceOf("hmaaddon_palette_style", ThemePaletteStyle.TonalSpot)
+    var enableBlur by boolPreferenceOf("hmaaddon_enable_blur", isRuntimeShaderSupported())
+    var enableSwipeDismiss by boolPreferenceOf("hmaaddon_enable_swipe_dismiss", true)
+    var modernUi by boolPreferenceOf("hmaaddon_modern_ui", true)
     var hideIcon by boolPreferenceOf("hide_icon", false)
     var disableUpdate by boolPreferenceOf("disable_update", false)
-    var logFilter by intPreferenceOf("hmapro_log_filter", 0)
-    var appSort by enumPreferenceOf("hmapro_app_sort", AppSortMethod.BY_LABEL)
+    var logFilter by intPreferenceOf("hmaaddon_log_filter", 0)
+    var appSort by enumPreferenceOf("hmaaddon_app_sort", AppSortMethod.BY_LABEL)
     var appReverseOrder by boolPreferenceOf("app_filter_reverse_order", false)
     var showSystemApp by boolPreferenceOf("app_filter_show_system", false)
-    var fixUpdateChecker by boolPreferenceOf("hmapro_fix_update_checker", false)
-    var fullBackup by boolPreferenceOf("hmapro_full_backup", false)
+    var fixUpdateChecker by boolPreferenceOf("hmaaddon_fix_update_checker", false)
+    var fullBackup by boolPreferenceOf("hmaaddon_full_backup", false)
 
     private inline fun <T> preferenceOf(
         provider: () -> T,

@@ -19,7 +19,7 @@ import java.io.File
 
 object ManagerMain {
     @SuppressLint("SdCardPath")
-    const val CACHE_DIR = "/data/data/${Constants.HMA_PACKAGE}/cache/hmapro"
+    const val CACHE_DIR = "/data/data/${Constants.HMA_PACKAGE}/cache/hma_addon"
     const val MAIN_ACTIVITY = "icu.nullptr.hidemyapplist.ui.activity.MainActivity"
 
     lateinit var classLoader: ClassLoader

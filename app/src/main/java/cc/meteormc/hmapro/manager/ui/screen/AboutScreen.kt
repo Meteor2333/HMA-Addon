@@ -315,7 +315,7 @@ private fun AboutContent(
                         append(stringResourceFromModule(R.string.app_name))
                         addLink(
                             url = LinkAnnotation.Url(
-                                url = "https://github.com/Meteor2333/HMA-Pro",
+                                url = "https://github.com/Meteor2333/HMA-Addon",
                                 styles = TextLinkStyles(
                                     style = SpanStyle(textDecoration = TextDecoration.Underline)
                                 )

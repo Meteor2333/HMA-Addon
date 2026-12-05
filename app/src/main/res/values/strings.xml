@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Basic -->
-    <string name="app_name" translatable="false">HMA-Pro</string>
+    <string name="app_name" translatable="false">HMA-Addon</string>
     <string name="app_description">An Xposed module to enhance Hide My AppList</string>
 
     <!-- Home Page -->
@@ -9,7 +9,7 @@
     <string name="service_running">System service running</string>
     <string name="module_version">Module version</string>
     <string name="service_version">System service version</string>
-    <string name="hmapro_version">HMA-Pro version</string>
+    <string name="addon_version">HMA-Addon version</string>
     <string name="force_mount">Force mount</string>
     <string name="preset_overview">Preset overview</string>
     <string name="open_release_page">Open release page</string>

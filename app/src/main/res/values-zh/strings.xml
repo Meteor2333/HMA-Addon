@@ -22,7 +22,7 @@
     <string name="force_mount">强制挂载</string>
     <string name="full_backup_summary">允许备份与还原所有的模块设置</string>
     <string name="full_backup_title">全量备份</string>
-    <string name="hmapro_version">HMA-Pro 版本</string>
+    <string name="addon_version">HMA-Addon 版本</string>
     <string name="join_telegram">加入 Telegram 频道</string>
     <string name="log_cleared">日志已清空！</string>
     <string name="log_copied">已复制到剪贴板</string>

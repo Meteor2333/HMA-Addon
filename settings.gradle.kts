@@ -33,5 +33,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HMA-Pro"
+rootProject.name = "HMA-Addon"
 include(":app")

@@ -1,4 +1,4 @@
-# HMA-Pro
+# HMA-Addon
 
 Enhance your Hide My AppList module
 
@@ -10,4 +10,4 @@ Enhance your Hide My AppList module
 
 ## Link
 
-- [Source](https://github.com/Meteor2333/HMA-Pro)
+- [Source](https://github.com/Meteor2333/HMA-Addon)

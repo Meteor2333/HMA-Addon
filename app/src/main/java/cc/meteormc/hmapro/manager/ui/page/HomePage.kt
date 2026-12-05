@@ -339,7 +339,7 @@ private fun InfoCard() {
             insideMargin = PaddingValues(vertical = 8.dp)
         )
         BasicComponent(
-            title = stringResourceFromModule(R.string.hmapro_version),
+            title = stringResourceFromModule(R.string.addon_version),
             summary = BuildConfig.VERSION_NAME,
             insideMargin = PaddingValues(vertical = 8.dp)
         )

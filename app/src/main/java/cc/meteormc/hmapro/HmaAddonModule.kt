@@ -18,7 +18,7 @@ import cc.meteormc.xposedkit.param.reload.ReloadSavedState
     staticScope = true,
     autoReload = true
 )
-object HmaProModule : XposedModule {
+object HmaAddonModule : XposedModule {
     init {
         if (BuildConfig.DEBUG){
             XLog.updateLevel(Log.VERBOSE)
