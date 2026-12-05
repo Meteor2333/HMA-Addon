@@ -1,7 +1,6 @@
 package cc.meteormc.hmapro.system.hooker
 
 import android.os.Binder
-import android.os.IInterface
 import android.os.ServiceManager
 import cc.meteormc.hmapro.common.Constants
 import cc.meteormc.hmapro.system.SystemServerMain
@@ -22,7 +21,7 @@ object ModuleLauncherHooker : BaseHooker<HookerContext>() {
 
         Binder::class.reflect {
             method("attachInterface")?.hookBefore {
-                val owner = it.argumentAt<IInterface>(0)
+                val owner = it.argumentAt<Any>(0)
                 val descriptor = it.argumentAt<String>(1)
                 if (descriptor != Constants.HMA_SERVICE_CLASS) {
                     return@hookBefore

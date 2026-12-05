@@ -2,7 +2,6 @@ package cc.meteormc.hmapro.system
 
 import android.content.pm.IPackageManager
 import android.os.Build
-import android.os.IInterface
 import cc.meteormc.hmapro.DexClasses
 import cc.meteormc.hmapro.DexFields
 import cc.meteormc.hmapro.DexMembers
@@ -16,15 +15,19 @@ import cc.meteormc.xposedkit.XLog
 import cc.meteormc.xposedkit.get
 import cc.meteormc.xposedkit.hook.BaseHooker
 import cc.meteormc.xposedkit.hook.HookerContext
+import cc.meteormc.xposedkit.param.reload.ReloadSavedState
 import org.json.JSONObject
 import java.util.concurrent.atomic.AtomicBoolean
 
 object SystemServerMain {
     private const val TAG = "SystemServerMain"
+    private val RELOAD_KEY_PMS = ReloadSavedState.keyOf<IPackageManager>("pms")
+    private val RELOAD_KEY_SERIVCE = ReloadSavedState.keyOf<Any>("service")
+    private val RELOAD_KEY_CONFIG = ReloadSavedState.keyOf<JSONObject?>("config")
 
+    lateinit var pms: IPackageManager
     lateinit var service: Any
     lateinit var hmaLoader: ClassLoader
-    lateinit var pms: IPackageManager
     private var isInitialized = AtomicBoolean(false)
     private val launchTasks = ArrayDeque<() -> Unit>()
     private val cleanerRegistry = ArrayDeque<() -> Unit>()
@@ -54,7 +57,7 @@ object SystemServerMain {
     fun init(
         packageName: String,
         classLoader: ClassLoader,
-        reloadData: Map<String, Any>?
+        reloadData: ReloadSavedState?
     ) {
         if (packageName == Constants.SYSTEM_PACKAGE) {
             val context = HookerContext(classLoader)
@@ -79,13 +82,13 @@ object SystemServerMain {
         }
 
         if (reloadData != null) {
-            onPmsAttach(reloadData["pms"] as IPackageManager)
-            onServiceAttach(reloadData["service"] as IInterface)
+            onPmsAttach(reloadData[RELOAD_KEY_PMS])
+            onServiceAttach(reloadData[RELOAD_KEY_SERIVCE])
             launch(classLoader, hookers)
 
-            val rawConfig = reloadData["config"]
+            val rawConfig = reloadData[RELOAD_KEY_CONFIG]
             if (rawConfig != null) {
-                config?.readExtras(rawConfig as JSONObject)
+                config?.readExtras(rawConfig)
             }
             return
         }
@@ -95,22 +98,18 @@ object SystemServerMain {
         }
     }
 
-    fun reload(): Map<String, Any>? {
+    fun reload(reloadData: ReloadSavedState) {
         while (cleanerRegistry.isNotEmpty()) {
             cleanerRegistry.removeFirst().invoke()
         }
 
         if (!isInitialized.get()) {
-            return null
+            return
         }
 
-        return buildMap {
-            this["service"] = service
-            this["pms"] = pms
-            if (config != null) {
-                this["config"] = config!!.rawJson
-            }
-        }
+        reloadData[RELOAD_KEY_PMS] = pms
+        reloadData[RELOAD_KEY_SERIVCE] = service
+        reloadData[RELOAD_KEY_CONFIG] = config?.rawJson
     }
 
     fun registerCleaner(block: () -> Unit) {
@@ -139,7 +138,7 @@ object SystemServerMain {
         )
     }
     
-    internal fun onServiceAttach(service: IInterface): Boolean {
+    internal fun onServiceAttach(service: Any): Boolean {
         XLog.d(TAG, "Detected IHMAService: $service")
 
         val hmaLoader = service.javaClass.classLoader!!

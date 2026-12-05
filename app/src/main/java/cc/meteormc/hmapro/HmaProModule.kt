@@ -7,15 +7,16 @@ import cc.meteormc.hmapro.system.SystemServerMain
 import cc.meteormc.xposedkit.XLog
 import cc.meteormc.xposedkit.XposedModule
 import cc.meteormc.xposedkit.annotation.ModuleRegister
-import cc.meteormc.xposedkit.param.HotReloadingParam
 import cc.meteormc.xposedkit.param.PackageLoadedParam
 import cc.meteormc.xposedkit.param.ProcessLoadedParam
+import cc.meteormc.xposedkit.param.ReloadingParam
 import cc.meteormc.xposedkit.param.SystemServerStartingParam
+import cc.meteormc.xposedkit.param.reload.ReloadSavedState
 
 @ModuleRegister(
     targetApi = 102,
     staticScope = true,
-    autoHotReload = true
+    autoReload = true
 )
 object HmaProModule : XposedModule {
     init {
@@ -25,13 +26,13 @@ object HmaProModule : XposedModule {
     }
 
     private var isSystemServer = false
-    private var hotReloadData: Map<String, Any>? = null
+    private var reloadData: ReloadSavedState? = null
 
     override fun onProcessLoaded(param: ProcessLoadedParam) {
         super.onProcessLoaded(param)
         isSystemServer = param.isSystemServer
-        if (param.isHotReload) {
-            hotReloadData = param.hotReloadInfo!!.savedData()
+        if (param.isReloading) {
+            reloadData = param.reloadInfo!!.savedState
         }
     }
 
@@ -42,7 +43,7 @@ object HmaProModule : XposedModule {
             SystemServerMain.init(
                 packageName,
                 classLoader,
-                hotReloadData
+                reloadData
             )
         }
 
@@ -55,13 +56,13 @@ object HmaProModule : XposedModule {
         SystemServerMain.init(
             Constants.SYSTEM_PACKAGE,
             param.classLoader,
-            hotReloadData
+            reloadData
         )
     }
 
-    override fun onHotReloading(param: HotReloadingParam): Boolean {
+    override fun onReloading(param: ReloadingParam): Boolean {
         if (isSystemServer) {
-            param.savedData = SystemServerMain.reload()
+            SystemServerMain.reload(param.savedState)
             return true
         }
 
