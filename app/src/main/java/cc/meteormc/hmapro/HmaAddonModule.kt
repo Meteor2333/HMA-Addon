@@ -21,7 +21,7 @@ import cc.meteormc.xposedkit.param.reload.ReloadSavedState
 object HmaAddonModule : XposedModule {
     init {
         if (BuildConfig.DEBUG) {
-            XLog.updateLevel(Log.VERBOSE)
+            XLog.level = Log.VERBOSE
         }
     }
 
