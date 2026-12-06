@@ -20,7 +20,7 @@ import cc.meteormc.xposedkit.param.reload.ReloadSavedState
 )
 object HmaAddonModule : XposedModule {
     init {
-        if (BuildConfig.DEBUG){
+        if (BuildConfig.DEBUG) {
             XLog.updateLevel(Log.VERBOSE)
         }
     }
@@ -29,7 +29,6 @@ object HmaAddonModule : XposedModule {
     private var reloadData: ReloadSavedState? = null
 
     override fun onProcessLoaded(param: ProcessLoadedParam) {
-        super.onProcessLoaded(param)
         isSystemServer = param.isSystemServer
         if (param.isReloading) {
             reloadData = param.reloadInfo!!.savedState
