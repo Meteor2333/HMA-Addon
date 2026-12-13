@@ -7,7 +7,6 @@ import android.graphics.Bitmap
 import cc.meteormc.hmapro.manager.service.ServiceClient
 import cc.meteormc.hmapro.manager.ui.preference.AppSortMethod
 import cc.meteormc.hmapro.manager.util.AppMetaLoader
-import cc.meteormc.xposedkit.util.AtomicDelegate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -23,7 +22,8 @@ data class InstalledPackage(
     val lastUpdateTime: Long
 ) {
     companion object {
-        private var cache by AtomicDelegate(emptyList<InstalledPackage>())
+        @Volatile
+        private var cache = emptyList<InstalledPackage>()
 
         suspend fun PackageInfo.toInstallPackage(packageManager: PackageManager): InstalledPackage? {
             val appInfo = applicationInfo ?: return null

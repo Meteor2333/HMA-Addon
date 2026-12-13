@@ -14,7 +14,6 @@ import cc.meteormc.xposedkit.hook.BaseHooker
 import cc.meteormc.xposedkit.hook.HookerContext
 import cc.meteormc.xposedkit.put
 import cc.meteormc.xposedkit.reflect
-import cc.meteormc.xposedkit.util.Primitives
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 
@@ -44,9 +43,7 @@ object UpdateCheckerHooker : BaseHooker<HookerContext>() {
                         if (fields.size != values.size) return null
                         values.forEachIndexed { index, value ->
                             val field = fields[index]
-                            val expectedType = field.type
-                            val actualType = value.javaClass
-                            if (!Primitives.canAssign(actualType, expectedType)) return null
+                            if (!field.type.isInstance(value)) return null
                             field.put(allocate, value)
                         }
 

@@ -87,7 +87,7 @@ class HMAConfig(internal val config: Any) {
 
         companion object {
             fun new(): ScopeConfig {
-                return ManagerMain.classLoader.reflect($$"icu.nullptr.hidemyapplist.common.JsonConfig$AppConfig") {
+                return $$"icu.nullptr.hidemyapplist.common.JsonConfig$AppConfig".reflect(ManagerMain.classLoader) {
                     ScopeConfig(type.allocate())
                 }!!.apply {
                     aggressiveFilter = false
@@ -177,7 +177,7 @@ class HMAConfig(internal val config: Any) {
 
         companion object {
             fun new(): TemplateConfig {
-                return ManagerMain.classLoader.reflect($$"icu.nullptr.hidemyapplist.common.JsonConfig$Template") {
+                return $$"icu.nullptr.hidemyapplist.common.JsonConfig$Template".reflect(ManagerMain.classLoader) {
                     TemplateConfig(type.allocate())
                 }!!.apply {
                     isWhitelist = false

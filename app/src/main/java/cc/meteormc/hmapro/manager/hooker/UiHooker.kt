@@ -22,7 +22,7 @@ import cc.meteormc.xposedkit.hook.HookerContext
 import cc.meteormc.xposedkit.put
 import cc.meteormc.xposedkit.reflect
 import cc.meteormc.xposedkit.support.RuntimeXmlResource
-import cc.meteormc.xposedkit.util.newFunctionalProxy
+import cc.meteormc.xposedkit.util.createProxy
 import java.lang.ref.WeakReference
 
 object UiHooker : BaseHooker<HookerContext>() {
@@ -114,13 +114,13 @@ object UiHooker : BaseHooker<HookerContext>() {
         val moduleResources = calcModuleResources(context.resources)
         val icon = moduleResources.getDrawable(item.icon, context.theme)
 
-        val listener = newFunctionalProxy(
+        val listener = createProxy(
             classLoader,
             DexClasses.OnPreferenceChangeListener
         ) {
-            val preference = it.args[0] ?: return@newFunctionalProxy
-            val newValue = it.args[1] ?: return@newFunctionalProxy
-            val fragment = weakFragment.get() ?: return@newFunctionalProxy
+            val preference = it.args[0] ?: return@createProxy
+            val newValue = it.args[1] ?: return@createProxy
+            val fragment = weakFragment.get() ?: return@createProxy
             val activity = DexMethods.Fragment_requireActivity.call<Activity>(fragment)
             val context = DexMethods.Fragment_requireContext.call<Context>(fragment)
             val event = EventContext(
@@ -162,7 +162,7 @@ object UiHooker : BaseHooker<HookerContext>() {
     private fun buildXmlResource(context: Context, base: XmlResourceParser): XmlResourceParser {
         val moduleResources = calcModuleResources(context.resources)
         return RuntimeXmlResource.create {
-            fromXMLParser(context, base)
+            fromXMLParser(base)
             child {
                 name = "PreferenceCategory"
                 attribute {

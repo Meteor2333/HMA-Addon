@@ -7,7 +7,6 @@ import android.content.Context
 import android.os.IInterface
 import cc.meteormc.hmapro.common.Constants
 import cc.meteormc.xposedkit.XLog
-import cc.meteormc.xposedkit.util.AtomicBooleanDelegate
 import org.luckypray.dexkit.DexKitBridge
 import org.luckypray.dexkit.DexKitCacheBridge
 import org.luckypray.dexkit.DexKitCacheBridge.CacheBridgeListener
@@ -481,7 +480,7 @@ private object DexKitCache : DexKitCacheBridge.Cache {
     private const val VERSION = 1
 
     private lateinit var file: File
-    private var dirty by AtomicBooleanDelegate(false)
+    private var dirty = false
     private val single = ConcurrentHashMap<String, String>()
     private val list = ConcurrentHashMap<String, List<String>>()
 

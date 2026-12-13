@@ -18,7 +18,7 @@ sealed class ModuleStatus {
         }
 
         fun current(context: Context): ModuleStatus {
-            val isHooked = ManagerMain.classLoader.reflect("icu.nullptr.hidemyapplist.MyApp") {
+            val isHooked = "icu.nullptr.hidemyapplist.MyApp".reflect(ManagerMain.classLoader) {
                 field {
                     type = Boolean::class.javaPrimitiveType
                 }
